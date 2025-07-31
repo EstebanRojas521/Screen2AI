@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Screen2AIA",
+  "version": "1.0.0",
+  "description": "Capture your screen and chat with AI",
+  "permissions": ["sidePanel"],
+  "action": {}, 
+  "background": {
+    "service_worker": "service_worker.js"
+  },
+  "side_panel": {
+    "default_path": "index.html"
+  }
+}
