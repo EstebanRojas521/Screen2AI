@@ -3,12 +3,30 @@
   "name": "Screen2AIA",
   "version": "1.0.0",
   "description": "Capture your screen and chat with AI",
-  "permissions": ["sidePanel"],
-  "action": {}, 
+  "permissions": [
+    "tabs",           
+    "activeTab",
+    "scripting",
+    "sidePanel"
+  ],
+  "action": {},
+  "host_permissions": [
+    "<all_urls>"      
+  ], 
   "background": {
     "service_worker": "service_worker.js"
   },
   "side_panel": {
     "default_path": "index.html"
+  },
+  "commands": {
+  "take-screenshot": {
+    "suggested_key": {
+      "default": "Ctrl+Shift+S",
+      "mac": "Command+Shift+S"
+    },
+    "description": "Take a screenshot and attach it"
   }
+}
+  
 }
