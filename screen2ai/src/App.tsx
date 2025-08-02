@@ -1,21 +1,11 @@
-// import { useState } from 'react'
-import PromptBox from './components/PromptBox'
-
-
-
+import { RootLayoutMinimal } from './components/Menu' // Adjust path as needed
+import AiInterface from './components/AiInterface'
 const App = () => {
-  // const [prompt, setPrompt] = useState('')
-
-// const handleSubmit = (event: React.FormEvent) => {
-// event.preventDefault()
-// console.log(prompt)
-// setPrompt('')
-// }
-
   return (
-    <div>
-      {/* <InputPrompt prompt={prompt} setPrompt={setPrompt} handleSubmit={handleSubmit} /> */}
-      <PromptBox /> 
+    <div className="bg-[#212121] min-h-screen">
+    <RootLayoutMinimal>
+      <AiInterface />
+    </RootLayoutMinimal>
     </div>
   )
 }
