@@ -1,11 +1,19 @@
-import { RootLayoutMinimal } from './components/Menu' // Adjust path as needed
+import { HashRouter, Routes, Route } from "react-router-dom"
+import { RootLayoutMinimal } from './components/Menu'
 import AiInterface from './components/AiInterface'
+import AddKey from './components/AddKey' // You'll create this next
+
 const App = () => {
   return (
     <div className="bg-[#212121] min-h-screen">
-    <RootLayoutMinimal>
-      <AiInterface />
-    </RootLayoutMinimal>
+      <HashRouter>
+        <RootLayoutMinimal>
+          <Routes>
+            <Route path="/" element={<AiInterface />} />
+            <Route path="/addKey" element={<AddKey />} />
+          </Routes>
+        </RootLayoutMinimal>
+      </HashRouter>
     </div>
   )
 }

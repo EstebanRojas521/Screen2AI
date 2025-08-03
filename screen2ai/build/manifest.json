@@ -1,13 +1,14 @@
 {
   "manifest_version": 3,
-  "name": "Screen2AIA",
+  "name": "Screen2AI",
   "version": "1.0.0",
   "description": "Capture your screen and chat with AI",
   "permissions": [
     "tabs",           
     "activeTab",
     "scripting",
-    "sidePanel"
+    "sidePanel",
+    "storage"
   ],
   "action": {},
   "host_permissions": [
