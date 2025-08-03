@@ -1,20 +1,55 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import PromptBox from './PromptBox'
 import AiResponseBox from './AiResponseBox'
+// import { submitGeminiPrompt } from '../utils/api'
+import { submitOpenAIPrompt } from '../utils/openAI_api'
 
 export default function AiInterface() {
   const [loading, setLoading] = useState(false)
   const [answer, setAnswer] = useState<string | null>(null)
+  const [hasKey, setHasKey] = useState(false)
+  useEffect(() => {
 
-  const askAI = (question: string) => {
-    setLoading(true)
-    setAnswer(null)
+    if (typeof chrome !== "undefined" && chrome.storage?.local) {
+      chrome.storage.local.get(["apiKey"], (res) => {
+        if (res.apiKey && res.apiKey.length > 10) {
+          setHasKey(true)
+        }
+      })
+    }
+  }, [])
 
-    setTimeout(() => {
-      setAnswer(`Mock response for: "${question}"`)
-      setLoading(false)
-    }, 1000)
+  const askAI = async (question: string, images: string[]) => {
+    setLoading(true);
+    setAnswer(null);
+    console.log("Original images:", images);
+    try {
+      const cleanImages = images
+        .filter((img) => img && !img.startsWith("blob:"))
+        .map((img) => img.replace(/^data:image\/\w+;base64,/, ""));
+      
+      //make if for gemini case
+      const res = await submitOpenAIPrompt(question, cleanImages);
+      console.log("Clean base64 images:", cleanImages);
+      setAnswer(res.message);
+    } catch (err) {
+      console.error("Error asking AI:", err);
+      setAnswer("Something went wrong while contacting the AI.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+
+  
+  if (!hasKey) {
+    return (
+      <div className="flex items-center justify-center h-screen text-white font-sans text-xl">
+        No API key found. Please add one in Settings.
+      </div>
+    )
   }
+
 
   return (
     <div className="flex flex-col h-screen text-white font-sans text-lg">
@@ -30,3 +65,5 @@ export default function AiInterface() {
     </div>
   )
 }
+
+
