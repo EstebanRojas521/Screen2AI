@@ -1,32 +1,81 @@
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
+
+type OpenAIModel = {
+  id: string;
+  object: string;
+  created: number;
+  owned_by: string;
+};
+
+const detectProvider = (key: string): "openai" | "gemini" | "unknown" => {
+  if (key.startsWith("sk-")) return "openai";
+  if (key.startsWith("AIza")) return "gemini";
+  return "unknown";
+};
+
+const validateOpenAIKey = async (apiKey: string): Promise<{ valid: boolean; models: string[] }> => {
+  try {
+    const res = await fetch("https://api.openai.com/v1/models", {
+      headers: { Authorization: `Bearer ${apiKey}` }
+    });
+
+    if (!res.ok) return { valid: false, models: [] };
+
+    const data = await res.json();
+    const models = (data.data as OpenAIModel[]).map((m) => m.id);
+    return { valid: true, models };
+  } catch (e) {
+    console.error("OpenAI validation error:", e);
+    return { valid: false, models: [] };
+  }
+};
+
+
+//TODO: validate Gemini Key 2
+
+
 export default function AddKey() {
   const [apiKey, setApiKey] = useState("")
   const [message, setMessage] = useState("")
   const navigate = useNavigate() 
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (typeof chrome !== "undefined" && chrome.storage?.local) {
-      chrome.storage.local.set({ apiKey }, () => {
-        setMessage("Key saved locally.")
-        setTimeout(() => setMessage(""), 5000)
-        navigate("/") 
-      })
-    } else {
-      console.warn("Chrome storage not available. Running outside extension?")
-      setMessage("❌ Failed to save key. Not in extension context.")
-      setTimeout(() => setMessage(""), 3000)
+    const provider = detectProvider(apiKey);
+
+    if (provider !== "openai") {
+      setMessage("Unsupported or unknown API key format.");
+      setTimeout(() => setMessage(""), 3000);
+      return;
     }
-  
-    console.log(e)
-  }
 
+    const { valid, models } = await validateOpenAIKey(apiKey);
+
+    if (!valid) {
+      setMessage("Invalid API key.");
+      setTimeout(() => setMessage(""), 3000);
+      return;
+    }
+
+    if (typeof chrome !== "undefined" && chrome.storage?.local) {
+      chrome.storage.local.set({ apiKey, provider, models }, () => {
+        setMessage("Key saved locally.");
+        navigate("/");
+      });
+    } else {
+      console.warn("Chrome storage not available.");
+      setMessage("Failed to save key. Not in extension context.");
+      setTimeout(() => setMessage(""), 3000);
+    }
+  };
+  
 
   return (
+    //edit this to move it up:
     <div className="bg-[#212121] py-16 sm:py-30">
       <div className="mx-auto max-w-7xl sm:px-6 lg:px-8">
-        <div className="relative isolate overflow-hidden bg-[#303030] px-6 py-24  sm:rounded-3xl sm:px-24 xl:py-32">
+        <div className="relative isolate overflow-hidden bg-[#212121] px-6 py-24  sm:rounded-3xl sm:px-24 xl:py-32">
           <h2 className="mx-auto max-w-3xl text-center text-4xl font-semibold tracking-tight text-white sm:text-5xl">
             Your data never leaves your device.
           </h2>
