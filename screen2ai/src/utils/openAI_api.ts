@@ -1,7 +1,20 @@
+
+const getModel = async (): Promise<string> => {
+  return new Promise((resolve) => {
+    if (typeof chrome !== "undefined" && chrome.storage?.local) {
+      chrome.storage.local.get(["modelSelected"], (result) => {
+        resolve(result.modelSelected || "gpt-4o"); // default if not set
+      });
+    } else {
+      resolve("gpt-4o");
+    }
+  });
+};
+
 export const submitOpenAIPrompt = async (text: string, images: string[]) => {
-    console.log('🧠 Submitting prompt...')
-    console.log('📝 Text:', text)
-    console.log('🖼️ Images:', images.map(img => img.substring(0, 100) + '...'))
+    const model = await getModel();
+    console.log(' Text:', text)
+    console.log('Images:', images.map(img => img.substring(0, 100) + '...'))
   
     const OPENAI_API_KEY = await new Promise<string>((resolve, reject) => {
       if (typeof chrome !== "undefined" && chrome.storage?.local) {
@@ -25,7 +38,7 @@ export const submitOpenAIPrompt = async (text: string, images: string[]) => {
     }))
   
     const payload = {
-      model: "gpt-4o",
+      model: model,
       messages: [
         {
           role: "user",
