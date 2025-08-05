@@ -21,9 +21,7 @@ export default function AiResponseBox({ response, loading }: AiResponseBoxProps)
 
   if (!response?.trim()){
     return null
-  } else{
-    console.log("Sup")
-  }
+  } 
 
   return (
     <div className="text-white text-lg p-4 rounded-md mt-2 whitespace-pre-wrap">

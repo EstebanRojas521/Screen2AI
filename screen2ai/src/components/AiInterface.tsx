@@ -60,7 +60,7 @@ export default function AiInterface() {
 
       {/* Prompt input stays at bottom */}
       <div className="w-full p-4 bg-[#303030]">
-        <PromptBox onSubmit={askAI} />
+        <PromptBox onSubmit={askAI}/>
       </div>
     </div>
   )

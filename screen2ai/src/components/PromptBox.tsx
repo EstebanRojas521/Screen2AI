@@ -6,6 +6,7 @@ import {
 } from "@heroicons/react/20/solid";
 import { useState } from "react";
 import TextareaAutosize from "react-textarea-autosize";
+// import DropdownModels from "./DropdownModels";
 
 interface PasteImageProps {
   images: string[];
@@ -117,7 +118,7 @@ export default function PromptBox({ onSubmit }: Props) {
         setTimeout(() => setShowLimitWarning(false), 3000);
       }
     } catch (err) {
-      console.error("❌ Failed to take screenshot:", err);
+      console.error("Failed to take screenshot:", err);
     }
   };
 
@@ -158,21 +159,31 @@ export default function PromptBox({ onSubmit }: Props) {
             "
           />
           {/* Action buttons */}
+
           <div className="flex items-center justify-between px-1">
+      
+         
+    {/* <DropdownModels /> */}
+  
             <button
               type="button"
-              className="flex items-center text-sm text-gray-400 hover:text-gray-200"
+              className="flex order-first text-sm text-gray-400 hover:text-gray-200"
             >
               <PaperClipIcon className="mr-2 size-5" />
               Atach File
             </button>
-            <button type="submit" className="text-white focus:outline-none">
-              <PaperAirplaneIcon
-                className={`size-5 transition-opacity duration-200 ${
-                  input.trim() === "" ? "opacity-50" : "opacity-100"
-                }`}
-              />
-            </button>
+            
+         
+   
+            <button type="submit" className="focus:outline-none group">
+  <PaperAirplaneIcon
+    className={`size-5 transition duration-200 ${
+      input.trim() === ''
+        ? 'text-gray-400 group-hover:text-white'
+        : 'text-white'
+    }`}
+  />
+</button>
           </div>
         </div>
       </div>
