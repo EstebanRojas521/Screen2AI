@@ -4,6 +4,7 @@ import clsx from 'clsx'
 import { motion, MotionConfig, useReducedMotion } from 'framer-motion'
 import { AnimatePresence,  } from 'framer-motion'
 import { Link } from "react-router-dom"
+import { Logo } from './Logo'
 // --- Icons ---
 function XIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   return (
@@ -96,19 +97,35 @@ function NavigationItem({
   )
 }
 
-function Navigation() {
+function Navigation({ hasKey }: { hasKey: boolean }) 
+{
+
+  if(hasKey){
   return (
     <nav className="mt-px font-sans text-5xl font-medium tracking-tight text-white">
       <NavigationRow>
-        <NavigationItem href="/addKey">AddKey</NavigationItem>
-        <NavigationItem href="/about">About Us</NavigationItem>
+        <NavigationItem href="/addKey">Add API KEY</NavigationItem>
+        <NavigationItem href="/deleteKey">Delete API KEY</NavigationItem>
+        <NavigationItem href="/displayModels">Change Model</NavigationItem>
       </NavigationRow>
       <NavigationRow>
-        <NavigationItem href="/process">Our Process</NavigationItem>
-        <NavigationItem href="/blog">Blog</NavigationItem>
+        <NavigationItem href="/process">Contact US</NavigationItem>
+        <NavigationItem href="/blog">Donate:)</NavigationItem>
       </NavigationRow>
     </nav>
-  )
+  )} else {
+    return(
+      <nav className="mt-px font-sans text-5xl font-medium tracking-tight text-white">
+      <NavigationRow>
+        <NavigationItem href="/addKey">Add API KEY</NavigationItem>
+      </NavigationRow>
+      <NavigationRow>
+        <NavigationItem href="/process">Contact US</NavigationItem>
+        <NavigationItem href="/blog">Donate:)</NavigationItem>
+      </NavigationRow>
+    </nav>
+    )
+  }
 }
 
 export function RootLayoutMinimal({ children }: { children: React.ReactNode }) {
@@ -118,6 +135,31 @@ export function RootLayoutMinimal({ children }: { children: React.ReactNode }) {
     const openRef = useRef<HTMLButtonElement>(null)
     const closeRef = useRef<HTMLButtonElement>(null)
     const shouldReduceMotion = useReducedMotion()
+    const [hasKey, setHasKey] = useState(false)
+  
+    console.log("has key is nows",hasKey)
+
+    useEffect(() => {
+      function checkKey() {
+        chrome.storage.local.get(["apiKey"], (res) => {
+          setHasKey(!!res.apiKey && res.apiKey.length > 10);
+        });
+      }
+    
+      checkKey(); // Initial
+    
+      const handleChange = (
+        changes: { [key: string]: chrome.storage.StorageChange },
+        areaName: string
+      ) => {
+        if (areaName === "local" && "apiKey" in changes) {
+          checkKey(); // re-check
+        }
+      };
+    
+      chrome.storage.onChanged.addListener(handleChange);
+      return () => chrome.storage.onChanged.removeListener(handleChange);
+    }, []);
   
     useEffect(() => {
       function handleClick(event: MouseEvent) {
@@ -140,12 +182,9 @@ export function RootLayoutMinimal({ children }: { children: React.ReactNode }) {
           shouldReduceMotion || !isTransitioning ? { duration: 10 } : undefined
         }
       >
-        <header>
             
-        <div className="absolute top-11 left-10">
-  <img src="/logo.png" alt="Logo" className="h-10 w-10" />
-</div>
-
+        <header className="relative">
+        <Logo />
 
           <div className="absolute top-0 left-0 right-0 z-40 pt-14">
             <Header
@@ -173,7 +212,7 @@ export function RootLayoutMinimal({ children }: { children: React.ReactNode }) {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.25 }}
       layout
-      className="fixed top-0 left-0 w-full h-screen z-[9999] overflow-auto bg-[#303030] pt-2"
+      className="fixed inset-0 z-[9999] bg-[#303030] overflow-y-auto overflow-x-hidden pt-14 pb-16"
     >
       <div className="pt-14 pb-16">
         <Header
@@ -191,10 +230,12 @@ export function RootLayoutMinimal({ children }: { children: React.ReactNode }) {
           }}
         />
       </div>
-      <Navigation />
+
+      <Navigation hasKey={hasKey} />
     </motion.div>
   )}
 </AnimatePresence>
+
         </header>
         {/* Aquí se renderiza tu contenido */}
         <div className="pt-20">
