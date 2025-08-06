@@ -3,17 +3,21 @@
   "name": "Screen2AI",
   "version": "1.0.0",
   "description": "Capture your screen and chat with AI",
+  "icons": {
+    "16": "S2AI_16.png",
+    "48": "S2AI_48.png",
+    "128": "S2AI_128.png"
+  },
   "permissions": [
-    "tabs",           
+    "tabs",
     "activeTab",
     "scripting",
     "sidePanel",
     "storage"
   ],
-  "action": {},
   "host_permissions": [
-    "<all_urls>"      
-  ], 
+    "<all_urls>"
+  ],
   "background": {
     "service_worker": "service_worker.js"
   },
@@ -21,13 +25,12 @@
     "default_path": "index.html"
   },
   "commands": {
-  "take-screenshot": {
-    "suggested_key": {
-      "default": "Ctrl+Shift+S",
-      "mac": "Command+Shift+S"
-    },
-    "description": "Take a screenshot and attach it"
+    "take-screenshot": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+S",
+        "mac": "Command+Shift+S"
+      },
+      "description": "Take a screenshot and attach it"
+    }
   }
-}
-  
 }

@@ -5,13 +5,13 @@ chrome.runtime.onInstalled.addListener(() => {
 });
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (message.type === 'TAKE_SCREENSHOT') {
+  if (message.type === "TAKE_SCREENSHOT") {
     chrome.tabs.captureVisibleTab(null, { format: 'png' }, (dataUrl) => {
-      sendResponse(dataUrl)
-    })
-    return true // Keep message channel open for async sendResponse
+      sendResponse(dataUrl); 
+    });
+    return true; 
   }
-})
+});
 
 chrome.commands.onCommand.addListener((command) => {
   if (command === "take-screenshot") {
