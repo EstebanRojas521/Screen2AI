@@ -6,22 +6,40 @@ import { AnimatePresence,  } from 'framer-motion'
 import { Link } from "react-router-dom"
 import { Logo } from './Logo'
 // --- Icons ---
-function XIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
+function XIcon({ className, ...props }: React.ComponentPropsWithoutRef<'svg'>) {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" {...props}>
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+       stroke="currentColor"
+       fill ="currentColor"
+   
+      className={`cursor-pointer transition-colors text-gray-400 hover:text-white ${className ?? ''}`}
+      {...props}
+    >
       <path d="m5.636 4.223 14.142 14.142-1.414 1.414L4.222 5.637z" />
       <path d="M4.222 18.363 18.364 4.22l1.414 1.414L5.636 19.777z" />
     </svg>
   )
 }
 
-function MenuIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
+function MenuIcon({ className, ...props }: React.ComponentPropsWithoutRef<'svg'>) {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" {...props}>
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      fill ="currentColor"
+      
+       stroke="currentColor"
+      className={`cursor-pointer transition-colors text-gray-400 hover:text-white ${className ?? ''}`}
+      {...props}
+    >
       <path d="M2 6h20v2H2zM2 16h20v2H2z" />
     </svg>
   )
 }
+
+
 
 // --- Header Button ---
 function Header({
@@ -55,13 +73,13 @@ function Header({
           aria-label="Toggle navigation"
         >
           <Icon
-            className={clsx(
-              'h-6 w-6',
-              invert
-                ? 'fill-white group-hover:fill-neutral-200'
-                : 'fill-white group-hover:fill-neutral-200',
-            )}
-          />
+  className={clsx(
+    'h-6 w-6 cursor-pointer text-white transition-colors',
+    invert
+      ? 'text-white group-hover:text-neutral-200'
+      : 'text-white group-hover:text-neutral-200'
+  )}
+/>
         </button>
       </div>
     </Container>
@@ -102,15 +120,14 @@ function Navigation({ hasKey }: { hasKey: boolean })
 
   if(hasKey){
   return (
-    <nav className="mt-px font-sans text-5xl font-medium tracking-tight text-white">
+    <nav className="mt-px font-sans text-3xl font-medium tracking-tight text-white">
       <NavigationRow>
         <NavigationItem href="/addKey">Add API KEY</NavigationItem>
         <NavigationItem href="/deleteKey">Delete API KEY</NavigationItem>
-        <NavigationItem href="/displayModels">Change Model</NavigationItem>
       </NavigationRow>
       <NavigationRow>
-        <NavigationItem href="/process">Contact US</NavigationItem>
-        <NavigationItem href="/blog">Donate:)</NavigationItem>
+        <NavigationItem href="/process">Contact Us</NavigationItem>
+        <NavigationItem href="/blog">Donate</NavigationItem>
       </NavigationRow>
     </nav>
   )} else {
@@ -186,7 +203,7 @@ export function RootLayoutMinimal({ children }: { children: React.ReactNode }) {
         <header className="relative">
         <Logo />
 
-          <div className="absolute top-0 left-0 right-0 z-40 pt-14">
+          <div className="absolute top-0 left-0 right-0 z-40 pt-13 ">
             <Header
               panelId={panelId}
               icon={MenuIcon}
@@ -210,11 +227,11 @@ export function RootLayoutMinimal({ children }: { children: React.ReactNode }) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.25 }}
+      transition={{ duration: 0.35 }}
       layout
-      className="fixed inset-0 z-[9999] bg-[#303030] overflow-y-auto overflow-x-hidden pt-14 pb-16"
+      className="fixed inset-0 z-[9999] bg-[#303030] overflow-y-auto overflow-x-hidden pt-14 pb-5"
     >
-      <div className="pt-14 pb-16">
+      <div className="pt-0 pb-8">
         <Header
           invert
           panelId={panelId}
