@@ -1,6 +1,7 @@
 import { useState } from "react"
-import { useNavigate } from "react-router-dom"
-
+import { Link, useNavigate } from "react-router-dom"
+import SuccessToast from './SuccessToast'
+import { ArrowLeftIcon } from '@heroicons/react/24/solid'
 type OpenAIModel = {
   id: string;
   object: string;
@@ -10,7 +11,7 @@ type OpenAIModel = {
 
 const detectProvider = (key: string): "openai" | "gemini" | "unknown" => {
   if (key.startsWith("sk-")) return "openai";
-  if (key.startsWith("AIza")) return "gemini";
+  // if (key.startsWith("AIza")) return "gemini";
   return "unknown";
 };
 
@@ -38,6 +39,8 @@ const validateOpenAIKey = async (apiKey: string): Promise<{ valid: boolean; mode
 export default function AddKey() {
   const [apiKey, setApiKey] = useState("")
   const [message, setMessage] = useState("")
+  const [ErrorMessage, setErrorMessage] = useState("")
+  const [showSuccess, setShowSuccess] = useState(false)
   const navigate = useNavigate() 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -45,37 +48,47 @@ export default function AddKey() {
     const provider = detectProvider(apiKey);
 
     if (provider !== "openai") {
-      setMessage("Unsupported or unknown API key format.");
-      setTimeout(() => setMessage(""), 3000);
+      setErrorMessage("Unsupported or unknown API key format.");
+      // setTimeout(() => setErrorMessage(""), 6000);
       return;
     }
 
     const { valid, models } = await validateOpenAIKey(apiKey);
 
     if (!valid) {
-      setMessage("Invalid API key.");
-      setTimeout(() => setMessage(""), 3000);
+      setErrorMessage("Invalid API key.");
+      // setTimeout(() => setErrorMessage(""), 6000);
       return;
     }
 
     if (typeof chrome !== "undefined" && chrome.storage?.local) {
       chrome.storage.local.set({ apiKey, provider, models }, () => {
-        setMessage("Key saved locally.");
-        navigate("/");
+       setMessage("Key addeded sucessfully")
+       setShowSuccess(true)
+       setTimeout(() => navigate("/"),3000)
+        setErrorMessage("")
       });
     } else {
       console.warn("Chrome storage not available.");
-      setMessage("Failed to save key. Not in extension context.");
-      setTimeout(() => setMessage(""), 3000);
+      setErrorMessage("Failed to save key. Not in extension context.");
     }
   };
   
 
   return (
-    //edit this to move it up:
-    <div className="bg-[#212121] py-16 sm:py-30">
-      <div className="mx-auto max-w-7xl sm:px-6 lg:px-8">
-        <div className="relative isolate overflow-hidden bg-[#212121] px-6 py-24  sm:rounded-3xl sm:px-24 xl:py-32">
+    
+    <div className="bg-[#212121] min-h-screen flex items-center justify-center overflow-hidden translate-y-[-40px]">
+    <div className="w-full max-w-7xl px-6 lg:px-8">
+      <div className="relative isolate bg-[#212121] px-6 py-12 sm:rounded-3xl sm:px-24 xl:py-24">
+      <div className="fixed top-[54px] left-0 right-0 z-10 pointer-events-none">
+  <Link
+    to="/"
+    className="pointer-events-auto flex items-center px-4 py-3 text-white text-sm hover:text-gray-300"
+  >
+    <ArrowLeftIcon className="w-5 h-5 mr-1" />
+    Home
+  </Link>
+</div>  
           <h2 className="mx-auto max-w-3xl text-center text-4xl font-semibold tracking-tight text-white sm:text-5xl">
             Your data never leaves your device.
           </h2>
@@ -83,13 +96,13 @@ export default function AddKey() {
             Not sure about it? All of our code is public: [insert GitHub link]
           </p>
           <p className="mx-auto mt-6 max-w-lg text-center text-lg text-gray-300">
-            We currently support Gemini and OpenAI keys.
+            We currently only support OpenAI keys.
           </p>
           <p className="mx-auto mt-6 max-w-lg text-center text-lg text-gray-300">
             You can delete or change your key at any time.
           </p>
-          <p className="mx-auto mt-6 max-w-lg text-center text-lg text-green-300">
-            {message}
+          <p className="mx-auto mt-6 max-w-lg text-center text-lg text-red-300">
+            {ErrorMessage}
           </p>
           <form
             onSubmit={handleSubmit}
@@ -105,16 +118,19 @@ export default function AddKey() {
               onChange={(e) => setApiKey(e.target.value)}
               className="w-full rounded-md bg-white/5 px-3.5 py-2 text-base text-white outline-1 outline-white/10 placeholder:text-gray-400 focus:outline-2 focus:outline-white sm:text-sm/6"
             />
-
+              
+              <SuccessToast
+  show={showSuccess}
+  message={message}
+  onClose={() => setShowSuccess(false)}
+/>
        
             <button
               type="submit"
-              className="rounded-md bg-white px-3.5 py-2.5 text-sm font-semibold text-gray-900 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="rounded-md cursor-pointer bg-white px-3.5 py-2.5 text-sm font-semibold text-gray-900 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Save Key
             </button>
-
-            {message && <p className="text-green-400 text-sm mt-2">{message}</p>}
           </form>
 
           <svg
@@ -141,6 +157,7 @@ export default function AddKey() {
                 <stop stopColor="#212121" />
                 <stop offset={1} stopColor="#303030" stopOpacity={0} />
               </radialGradient>
+
             </defs>
           </svg>
         </div>
