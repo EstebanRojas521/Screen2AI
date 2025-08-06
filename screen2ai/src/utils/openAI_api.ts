@@ -73,4 +73,40 @@ export const submitOpenAIPrompt = async (text: string, images: string[]) => {
       message: data.choices[0]?.message?.content || 'No response'
     }
   }
-  
+
+// Mocked OpenAI prompt submission – returns fake markdown content
+// export const submitOpenAIPrompt = async (text: string, images: string[]) => {
+//   console.log("🧪 [MOCK] Prompt submitted:", text);
+//   console.log("🧪 [MOCK] Images received:", images.length);
+
+//   // Simulate network delay
+//   await new Promise((res) => setTimeout(res, 1000));
+
+//   const mockLongResponse = `
+// # Mock AI Response
+
+// Thanks for your question! Here's a breakdown:
+
+// ## 🔍 You asked:
+// > ${text}
+
+// ## 🖼️ Images
+// Received \`${images.length}\` image(s).
+
+// ## 📄 Explanation
+
+// Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s...
+
+// - Point 1: AI sees your screenshot
+// - Point 2: It tries to interpret it visually and textually
+// - Point 3: Then, it answers based on the prompt
+
+// ---
+
+// *This is a mocked response generated locally for development/testing purposes.*
+// `;
+
+//   return {
+//     message: mockLongResponse,
+//   };
+// };

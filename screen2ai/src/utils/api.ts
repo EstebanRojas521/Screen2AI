@@ -13,7 +13,7 @@ export async function submitGeminiPrompt(text: string, images: string[]) {
         data: base64,
       },
     };
-    console.log(`🖼️ Image ${i + 1} attached:`, {
+    console.log(`Image ${i + 1} attached:`, {
       mimeType: part.inlineData.mimeType,
       base64Start: base64.slice(0, 30) + "...",
       size: base64.length,
